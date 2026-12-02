@@ -6,7 +6,7 @@ import scala.util.Using
 def toInt(n: List[(String, Int)]): List[Int] = n.map((n, _) => n.toInt)
 
 @main
-def main(): Unit = {
+def dayOne(): Unit = {
   // Part 1
   var codeMap: Map[String, Int] = Map()
   Using(Source.fromFile("src/main/scala/day01input.txt")) { source =>
