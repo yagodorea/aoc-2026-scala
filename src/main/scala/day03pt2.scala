@@ -2,7 +2,7 @@ package org.yago.advent
 
 import scala.language.postfixOps
 
-val tests: Seq[(String, Int)] = Seq(
+val testsDay3: Seq[(String, Int)] = Seq(
   """.#...
     |....#
     |.....
@@ -61,16 +61,16 @@ val tests: Seq[(String, Int)] = Seq(
 @main
 def dayThreePart2(): Unit = {
   // Part 2 - rotated squares
-  tests.foreach((t,r) => {
-    val res = countSquares(t)
+  testsDay3.foreach((t,r) => {
+    val res = countSquaresPt2(t)
     assert(res == r, s"Test failed on $t, expected result: $r, got $res")
   })
   println("Tests pass! Running real input.")
-  val count = countSquares(realInput)
+  val count = countSquaresPt2(realInputDay3Pt2)
   println(s"Total amount of squares = ${count}")
 }
 
-def countSquares(matrix: String): Int = {
+def countSquaresPt2(matrix: String): Int = {
   /**
    * Strategy must be different now - the second tree is not easily identifiable anymore, because it might be rotated,
    * one, two, three spaces below... I guess the best path there is now is to iterate on the potential locations of
@@ -117,7 +117,7 @@ def countSquares(matrix: String): Int = {
 //            print(matrix.charAt(k))
             if (matrix.charAt(k) == '#') {
 //              print("!")
-              if (lookDown(pos, k, matrix)) {
+              if (lookDownPt2(pos, k, matrix)) {
                 squareCount += 1
               }
             }
@@ -148,7 +148,7 @@ def posToPlace(pos: Int, matrixSize: Int, plus1: Boolean = false): (Int, Int) = 
  * -> C should be xDist below B, and yDist to the left of it
  * -> D should be xDist to the left of C and yDist above it
  */
-def lookDown(a: Int, b: Int, matrix: String): Boolean = {
+def lookDownPt2(a: Int, b: Int, matrix: String): Boolean = {
   val matrixSize = matrix.indexOf('\n')
 //  println(s"Looking down, a=${posToPlace(a, matrixSize, true)}, b=${posToPlace(b, matrixSize, true)}")
   val l = matrixSize + 1
@@ -181,7 +181,7 @@ def lookDown(a: Int, b: Int, matrix: String): Boolean = {
 def outOfBounds(x: Int, y: Int, matrixSize: Int): Boolean =
   x < 0 || y < 0 || x >= matrixSize || y >= matrixSize
 
-val realInput = """#................................#..........#....#.#.........#...............#...............#...#....#......................................
+val realInputDay3Pt2 = """#................................#..........#....#.#.........#...............#...............#...#....#......................................
                   |.............#.................#.......#..........................#.........#..................#...#.........#................#..............
                   |.........#........#....#..........#.....##.................................#...........#...............#...........#........#..........#.....
                   |.#........#........................................................#...#..............................#..#............................#......

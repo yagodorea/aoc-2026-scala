@@ -4,7 +4,7 @@ import scala.annotation.tailrec
 import scala.io.Source
 import scala.util.Using
 
-val tests: Seq[(String, Int)] = Seq(
+val testsDay4: Seq[(String, Int)] = Seq(
   "rgbrgbrgbr" -> 3,
   "?rv" -> 2, // vr -> vrv [rvrvrvr...]
   "o??v???y" -> 5, // ovyvo -> ovyvoovy [ovyvoovyvoovyvo...]
@@ -23,7 +23,7 @@ val tests: Seq[(String, Int)] = Seq(
 def dayFour(): Unit = {
   // Part 1
 //  println(trim("??bg?v??"))
-  tests.foreach((code, expected) => {
+  testsDay4.foreach((code, expected) => {
     val count = getSmallestSeq(code)
     assert(count == expected, f"Expected $expected, counted $count for $code")
   })

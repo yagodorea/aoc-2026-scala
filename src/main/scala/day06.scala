@@ -4,7 +4,7 @@ import scala.annotation.tailrec
 import scala.io.Source
 import scala.util.{Failure, Success, Try, Using}
 
-val testInput: Seq[(String, Int)] = Seq(
+val testInputDay6: Seq[(String, Int)] = Seq(
   ("""7-8
     |6-9,8
     |1-4,6
@@ -30,7 +30,7 @@ val testInput: Seq[(String, Int)] = Seq(
     |20-19,25
     |22-21,23
     |24-25,23
-    |8-3""".stripMargin -> 7), // Made up input to help debug bigger graphs
+    |8-3""".stripMargin -> 7),
 )
 
 /**
@@ -61,7 +61,7 @@ val testInput: Seq[(String, Int)] = Seq(
 @main
 def daySix(): Unit = {
   // Part 1 - find middle node
-  testInput.foreach(t => {
+  testInputDay6.foreach(t => {
     val test = Graph(t._1)
     test.parseInput()
     test.calculateEdgeDistances()

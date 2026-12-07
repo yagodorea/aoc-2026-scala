@@ -25,13 +25,13 @@ def dayFive(): Unit = {
   println(test.destinations)
   assert(test.destinations.sum == 4268, s"expected 4268, got ${test.destinations.sum}")
   println("Test successful! Running on real input")
-  val real = Microwave(realInput)
+  val real = Microwave(realInputDay5)
   real.calculateDestinationsNonRec(0, Some(3))
   println(s"Sum of potential destinations = ${real.destinations.sum}")
 
   // Part 2, any number of button presses, but output is limited to 4 digits
   // We can simply change the rule so that the recursion stop condition changes to "no change in destinations size"
-  val part2 = Microwave(realInput, noRecursionLimit = true)
+  val part2 = Microwave(realInputDay5, noRecursionLimit = true)
   part2.calculateDestinationsNonRec(0)
   println(s"Part 2 -> sum of potential destinations = ${part2.destinations.sum}")
 }
@@ -161,4 +161,4 @@ case class Microwave(input: String, noRecursionLimit: Boolean = false) {
   }
 }
 
-val realInput = "[6] [*8] [9] [oct] [bksp] [*9] [/3] [0->5] [1->9]"
+val realInputDay5 = "[6] [*8] [9] [oct] [bksp] [*9] [/3] [0->5] [1->9]"
